@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Body font — Lazy Dog.                                               */
+/* Put the font file in /public/fonts/ named LazyDog.ttf (or .woff2 /  */
+/* .otf). Until it's there, text falls back to Inter automatically.    */
+/* ------------------------------------------------------------------ */
+@font-face {
+  font-family: 'Lazy Dog';
+  src: url('/fonts/LazyDog.woff2') format('woff2'),
+    url('/fonts/LazyDog.ttf') format('truetype'),
+    url('/fonts/LazyDog.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background-color: #0d0d0d;
+  font-family: 'Lazy Dog', Inter, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------------ */
+/* Page themes.                                                        */
+/* --fg is the text colour as "R G B" so Tailwind's text-fg/70 works.  */
+/* Phones (<640px) keep the original dark look; the designed           */
+/* backgrounds and their text colours apply from 640px up.             */
+/* ------------------------------------------------------------------ */
+.themed {
+  --fg: 255 255 255;
+  color: rgb(var(--fg));
+  background-color: #0d0d0d;
+}
+
+@media (min-width: 640px) {
+  /* dark marble (5.png)  -> white text */
+  .themed-events {
+    --fg: 255 255 255;
+    background-color: #1a171a;
+  }
+  /* cream graph paper (6.png) -> dark text */
+  .themed-cohort {
+    --fg: 36 28 26;
+    background-color: #f8f7f2;
+  }
+  /* blue paper (8.png) -> white text */
+  .themed-registrations {
+    --fg: 255 255 255;
+    background-color: #405d94;
+  }
+  /* red fabric (7.png) -> white text */
+  .themed-about {
+    --fg: 255 255 255;
+    background-color: #c53a3a;
+  }
+}
+
+/* visible keyboard focus, in the page's own text colour */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid rgb(var(--fg, 255 255 255) / 0.9);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Landing page artwork: whole picture on phones, full-bleed on laptops */
+.landing-art {
+  background-size: contain;
+  background-position: center 30%;
+}
+@media (min-width: 640px) {
+  .landing-art {
+    background-size: cover;
+    background-position: center;
+  }
+}
